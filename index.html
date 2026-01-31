@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UGC NET Library Science V2</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app-wrapper">
+        <!-- LEFT COLUMN: QUIZ AREA -->
+        <section class="quiz-section">
+            <header>
+                <div class="header-content">
+                    <h1>LibScience NET Prep</h1>
+                    <div class="daily-badge">Daily 30</div>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </header>
+
+            <main id="quiz-container" class="quiz-main">
+                <!-- Loading -->
+                <div id="loading" class="state-view">
+                    <div class="spinner"></div>
+                    <p style="text-align:center;">Preparing today's 30 Questions...</p>
+                </div>
+
+                <!-- Start -->
+                <div id="start-screen" class="state-view hidden" style="text-align:center;">
+                    <h2 style="margin-bottom:15px;">Today's Challenge Ready</h2>
+                    <p style="color:#666; margin-bottom:30px;">30 Advanced Questions • Comprehensive Explanations</p>
+                    <button id="start-btn" class="primary-btn">Begin Quiz</button>
+                </div>
+
+                <!-- Question Card -->
+                <div id="question-card" class="state-view hidden">
+                    <div class="question-header">
+                        <span id="question-counter">Question 1/30</span>
+                        <span id="category-tag">General</span>
+                    </div>
+
+                    <!-- Dynamic Question Area -->
+                    <div id="question-content-area">
+                        <!-- Standard text, or match table, or assertion block injected here -->
+                    </div>
+
+                    <div id="options-container" class="options-grid">
+                        <!-- Options injected here -->
+                    </div>
+
+                    <div id="feedback-panel" class="feedback-panel hidden">
+                        <div class="feedback-header">
+                            <h3 id="feedback-title">Explanation</h3>
+                        </div>
+                        <div id="feedback-text">
+                            <!-- HTML content -->
+                        </div>
+                        <button id="next-btn" class="secondary-btn">Next Question</button>
+                    </div>
+                </div>
+
+                <!-- Result -->
+                <div id="result-screen" class="state-view result-view hidden">
+                    <h2>Session Complete!</h2>
+                    <div class="score-circle">
+                        <span id="final-score">0</span>
+                        <span class="total">/ 30</span>
+                    </div>
+                    <p id="encouragement">Great practice session.</p>
+                    <button id="retry-btn" class="primary-btn">Review Answers</button>
+                </div>
+            </main>
+        </section>
+
+        <!-- RIGHT COLUMN: CONCEPTS SIDEBAR -->
+        <aside class="concepts-section">
+            <div class="concepts-header">Daily Concepts</div>
+            <div id="concepts-list">
+                <!-- Concept Cards Injected Here -->
+            </div>
+        </aside>
+    </div>
+
+    <!-- Concept Detail Modal -->
+    <div id="concept-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modal-title" style="color:var(--primary); margin-bottom:15px;">Title</h2>
+            <div id="modal-body" style="line-height:1.7;">
+                <!-- Content -->
+            </div>
+            <div style="margin-top: 20px; text-align: right;">
+                <button id="download-btn" class="primary-btn" style="background-color: #2980b9;">Download Word
+                    Doc</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load data first, then logic -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

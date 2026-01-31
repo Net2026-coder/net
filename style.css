@@ -1,0 +1,471 @@
+:root {
+    --primary: #6c5ce7;
+    --primary-dark: #5b4cc4;
+    --secondary: #00cec9;
+    --accent: #fd79a8;
+    --success: #00b894;
+    --error: #d63031;
+    --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    --card-bg: #ffffff;
+    --text-main: #2d3436;
+    --text-light: #636e72;
+    --shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    --radius: 16px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    padding: 20px;
+    color: var(--text-main);
+}
+
+/* --- MAIN LAYOUT (2 Columns) --- */
+.app-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 20px;
+    height: calc(100vh - 40px);
+}
+
+@media (max-width: 900px) {
+    .app-wrapper {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+}
+
+/* --- LEFT: QUIZ CONTAINER --- */
+.quiz-section {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100%;
+}
+
+header {
+    padding: 20px 30px;
+    border-bottom: 1px solid #eee;
+    flex-shrink: 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 1.2rem;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.daily-badge {
+    background: var(--secondary);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Progress Bar */
+.progress-bar-container {
+    height: 6px;
+    background: #eee;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    transition: width 0.3s ease;
+}
+
+/* Quiz Main Area */
+.quiz-main {
+    flex-grow: 1;
+    padding: 30px;
+    overflow-y: auto;
+    /* Allow scrolling for long content */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Animations */
+.state-view {
+    animation: fadeIn 0.4s ease-out;
+    width: 100%;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- RIGHT: CONCEPTS SIDEBAR --- */
+.concepts-section {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.concepts-header {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eee;
+    color: var(--primary-dark);
+}
+
+.concept-card {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--secondary);
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.concept-card:hover {
+    transform: translateX(5px);
+    background: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.concept-title {
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 0.95rem;
+}
+
+.concept-intro {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    line-height: 1.4;
+}
+
+/* --- QUIZ CONTENT TYPES --- */
+
+/* Standard Question Text */
+#question-text {
+    font-size: 1.25rem;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.question-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: 15px;
+}
+
+#category-tag {
+    background: #f0f3f6;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+/* Match The Following Table */
+.match-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.match-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.match-table td:first-child {
+    font-weight: 500;
+    width: 50%;
+    border-right: 1px solid #f0f0f0;
+}
+
+/* Assertion Reason Block */
+.assertion-block {
+    background: #fff8e1;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.assertion-item {
+    margin-bottom: 10px;
+}
+
+/* Sequence/Order Block */
+.order-block {
+    background: #e3f2fd;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.order-list {
+    margin-left: 20px;
+}
+
+.order-list li {
+    margin-bottom: 5px;
+}
+
+/* Options */
+.options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.option-btn {
+    padding: 15px 20px;
+    border: 2px solid #f0f0f0;
+    background: white;
+    border-radius: 12px;
+    text-align: left;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #f8f9fa;
+}
+
+.option-btn.selected {
+    border-color: var(--primary);
+    background: #f0edff;
+}
+
+.option-btn.correct {
+    border-color: var(--success);
+    background: #e6fffa;
+    color: #006b56;
+}
+
+.option-btn.incorrect {
+    border-color: var(--error);
+    background: #ffe6e6;
+    color: #c0392b;
+}
+
+/* Feedback/Explanation Panel */
+.feedback-panel {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border-left: 4px solid var(--primary);
+    animation: slideUp 0.3s ease-out;
+}
+
+.feedback-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+#feedback-title {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: var(--text-light);
+    letter-spacing: 1px;
+}
+
+#feedback-text {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 10px;
+    /* Space for scrollbar */
+}
+
+/* Styles for rich text within explanation */
+#feedback-text h3 {
+    margin-top: 15px;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+#feedback-text p {
+    margin-bottom: 10px;
+}
+
+#feedback-text ul,
+#feedback-text ol {
+    margin-left: 20px;
+    margin-bottom: 15px;
+}
+
+/* Buttons */
+.primary-btn,
+.secondary-btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3);
+}
+
+.primary-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: var(--text-main);
+    color: white;
+    width: 100%;
+}
+
+.secondary-btn:hover {
+    background: #000;
+}
+
+/* Modal for Concepts (Simple Overlay) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    border-radius: 16px;
+    padding: 30px;
+    overflow-y: auto;
+    position: relative;
+    animation: slideUp 0.3s ease-out;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #888;
+}
+
+/* Helpers */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(10px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Results */
+.score-circle {
+    width: 120px;
+    height: 120px;
+    background: var(--primary);
+    border-radius: 50%;
+    margin: 30px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 2.5rem;
+    box-shadow: 0 10px 20px rgba(108, 92, 231, 0.4);
+}
+
+.score-circle .total {
+    font-size: 1.2rem;
+    opacity: 0.8;
+    margin-top: 10px;
+    margin-left: 2px;
+}
+
+.result-view {
+    text-align: center;
+}
